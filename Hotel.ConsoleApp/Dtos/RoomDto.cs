@@ -1,6 +1,6 @@
-namespace Hotel.ConsoleApp.Dto;
+namespace Hotel.ConsoleApp.Dtos;
 
-public class RoomDto
+public class RoomDtos
 {
     public int RoomID { get; set; }
 

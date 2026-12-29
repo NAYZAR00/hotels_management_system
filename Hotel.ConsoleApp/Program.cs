@@ -1,8 +1,8 @@
 ﻿
-using Hotel.ConsoleApp.Dto;
-using Hotel.ConsoleApp.Server;
+using Hotel.ConsoleApp.Dtos;
+using Hotel.ConsoleApp.Service;
 
-DapperServer server = new DapperServer();
+DapperService server = new DapperService();
 
 while (true)
 {
@@ -36,7 +36,7 @@ while (true)
                 break;
             }
 
-            RoomDto newRoom = new RoomDto
+            RoomDtos newRoom = new RoomDtos
             {
                 RoomNumber = number,
                 RoomType = type,
@@ -63,11 +63,11 @@ while (true)
 
             try
             {
-                List<RoomDto> rooms = server.GetAllRooms();
+                List<RoomDtos> rooms = server.GetAllRooms();
 
                 Console.WriteLine("\n===== ALL ROOMS =====");
 
-                foreach (RoomDto room in rooms)
+                foreach (RoomDtos room in rooms)
                 {
                     Console.WriteLine("----------------------");
                     Console.WriteLine($"Room ID: {room.RoomID}");
@@ -94,7 +94,7 @@ while (true)
 
             try
             {
-                RoomDto? room = server.GetRoomByNumber(searchNumber);
+                RoomDtos? room = server.GetRoomByNumber(searchNumber);
 
                 if (room != null)
                 {
@@ -133,7 +133,7 @@ while (true)
                 break;
             }
 
-            RoomDto updateRoom = new RoomDto
+            RoomDtos updateRoom = new RoomDtos
             {
                 RoomNumber = updateNumber,
                 RoomType = newType,

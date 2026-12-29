@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Hotel.ConsoleApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7793639561109a697fe6e4331d9dff08a0c1f0da")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c721f8aafea013e13ae7be254670b7352322f7d4")]
 [assembly: System.Reflection.AssemblyProductAttribute("Hotel.ConsoleApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Hotel.ConsoleApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

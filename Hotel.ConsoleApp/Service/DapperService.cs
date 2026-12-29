@@ -1,11 +1,13 @@
 
 using Dapper;
-using Hotel.ConsoleApp.Dto;
+using Hotel.ConsoleApp.Dtos;
+
+
 using Microsoft.Data.SqlClient;
 
-namespace Hotel.ConsoleApp.Server;
+namespace Hotel.ConsoleApp.Service;
 
-public class DapperServer
+public class DapperService
 {
     private readonly string connectionString =
         "Server=localhost,1433;Database=RentalDB;User Id=sa;Password=sasa@123;TrustServerCertificate=True;";
@@ -16,7 +18,7 @@ public class DapperServer
     }
 
     // 1. Get all rooms
-    public List<RoomDto> GetAllRooms()
+    public List<RoomDtos> GetAllRooms()
     {
         string query = """
             SELECT
@@ -31,11 +33,11 @@ public class DapperServer
 
         using var connection = GetConnection();
 
-        return connection.Query<RoomDto>(query).ToList();
+        return connection.Query<RoomDtos>(query).ToList();
     }
 
     // 2. Add room
-    public bool AddRoom(RoomDto room)
+    public bool AddRoom(RoomDtos room)
     {
         string query = """
             INSERT INTO Rooms
@@ -50,7 +52,7 @@ public class DapperServer
     }
 
     // 3. Search room
-    public RoomDto? GetRoomByNumber(string roomNumber)
+    public RoomDtos? GetRoomByNumber(string roomNumber)
     {
         string query = """
             SELECT
@@ -65,14 +67,14 @@ public class DapperServer
 
         using var connection = GetConnection();
 
-        return connection.QueryFirstOrDefault<RoomDto>(
+        return connection.QueryFirstOrDefault<RoomDtos>(
             query,
             new { RoomNumber = roomNumber }
         );
     }
 
     // 4. Update room
-    public bool UpdateRoom(RoomDto room)
+    public bool UpdateRoom(RoomDtos room)
     {
         string query = """
             UPDATE Rooms
